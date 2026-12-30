@@ -1,6 +1,6 @@
-export const SITE = {
+﻿export const SITE = {
   name: "NULL ROUTE STUDIO",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://nullroutestudio.vercel.app").replace(/\/$/, ""),
   founder: "Ahmad Shabbir",
   email: "ahmedsidhu97@gmail.com",
   description:

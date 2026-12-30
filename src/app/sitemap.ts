@@ -1,11 +1,9 @@
 import type { MetadataRoute } from "next";
-import { ROUTES, absolute, buildAlternates } from "@/lib/site";
+import { getProjects } from "@/lib/github";
+import { absolute } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return ROUTES.map((path) => ({
-    url: absolute(path),
-    changeFrequency: "monthly",
-    priority: path === "/" ? 1 : 0.7,
-    alternates: { languages: buildAlternates(path).languages },
-  }));
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const projects = await getProjects();
+  const paths = ["/", ...projects.map((p) => `/work/${p.fallback.split("/").pop()}`)];
+  return paths.map((path) => ({ url: absolute(path), priority: path === "/" ? 1 : 0.7 }));
 }

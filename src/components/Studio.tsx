@@ -7,6 +7,9 @@ import { useGSAP } from "@gsap/react";
 import { useLenis } from "lenis/react";
 import Hero3D from "@/components/Hero3D";
 import Shot from "@/components/Shot";
+import Contact from "@/components/sections/Contact";
+import StudioDashboard from "@/components/dashboard/StudioDashboard";
+import HorizontalShowcase from "@/components/showcase/HorizontalShowcase";
 import Engineering from "@/components/Engineering";
 import { AVAILABILITY, CAPABILITIES } from "@/data/studioData";
 import type { Project } from "@/lib/github";
@@ -114,7 +117,10 @@ export default function Studio({ projects }: { projects: Project[] }) {
 
         <Engineering count={projects.length} />
 
-        <footer className="block">
+        <HorizontalShowcase projects={projects} />
+<StudioDashboard projects={projects} />
+<Contact />
+<footer className="block">
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           <p>{SITE.founder} Â· {SITE.name}</p>
         </footer>
@@ -122,4 +128,5 @@ export default function Studio({ projects }: { projects: Project[] }) {
     </div>
   );
 }
+
 
