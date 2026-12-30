@@ -204,3 +204,18 @@ body:not(:has(.dash a:hover)) .slot { clip-path: inset(0 50%); }
 .expander { position: fixed; z-index: 80; object-fit: cover; }
 .top { border-radius: 50%; }
 .top span { position: absolute; inset: 3px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--paper); }
+/* projects hamesha nazar aayein */
+.strips a, .strips img { visibility: visible !important; transform: none !important; clip-path: none !important; }
+.strips img { opacity: 1 !important; }
+.strips a { opacity: 1; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .strips a { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    .strips a:nth-child(even) { animation-range: entry 10% cover 45%; }
+  }
+}
+@keyframes rise { from { translate: 0 120px; scale: 0.85; } to { translate: 0 0; scale: 1; } }
+
+/* footer ka email link hata diya */
+footer > a { display: none; }

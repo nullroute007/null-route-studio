@@ -1,14 +1,14 @@
+import { FaGithub } from "react-icons/fa6";
 import MagneticButton from "@/components/ui/MagneticButton";
-import { SITE } from "@/lib/site";
-
-const LINKS = [["Email", `mailto:${SITE.email}`], ["GitHub", SITE.socials[0]],
-  ["LinkedIn", SITE.socials[1]], ["TikTok", SITE.socials[2]]];
 
 export default function Contact() {
   return (
     <section className="contact">
       <h2>Start a project</h2>
-      <div>{LINKS.map(([name, href]) => <MagneticButton key={name} href={href}>{name}</MagneticButton>)}</div>
+      <MagneticButton href="https://github.com/nullroute007" target="_blank" rel="noreferrer">
+        <FaGithub aria-hidden="true" style={{ display: "inline", marginRight: 10, verticalAlign: "-3px" }} />
+        GitHub
+      </MagneticButton>
     </section>
   );
 }
