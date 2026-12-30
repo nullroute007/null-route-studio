@@ -1,4 +1,4 @@
-import { cacheLife } from "next/cache";
+﻿import { cacheLife } from "next/cache";
 
 export type Project = { name: string; summary: string; url: string; image: string; fallback: string; tags: string[] };
 
@@ -11,7 +11,7 @@ const USER = "nullroute007";
 
 export async function getProjects(): Promise<Project[]> {
   "use cache";
-  cacheLife({ stale: 300, revalidate: 600, expire: 86400 });
+  cacheLife({ stale: 30, revalidate: 120, expire: 3600 });
 
   const res = await fetch(`https://api.github.com/users/${USER}/repos?sort=pushed&per_page=100`, {
     headers: { Accept: "application/vnd.github+json" },

@@ -7,7 +7,7 @@ import { useGSAP } from "@gsap/react";
 import { useLenis } from "lenis/react";
 import Hero3D from "@/components/Hero3D";
 import Work from "@/components/sections/Work";
-import Skills from "@/components/sections/Skills";
+import Orbit from "@/components/sections/Orbit";
 import Music from "@/components/Music";
 import Contact from "@/components/sections/Contact";
 import StudioDashboard from "@/components/dashboard/StudioDashboard";
@@ -116,7 +116,7 @@ export default function Studio({ projects }: { projects: Project[] }) {
         <HorizontalShowcase projects={projects} />
 <StudioDashboard projects={projects} />
 <Contact />
-<Skills />
+<Orbit projects={projects} />
         <footer className="block">
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           <p>{SITE.founder} Â· {SITE.name}</p>
@@ -125,6 +125,7 @@ export default function Studio({ projects }: { projects: Project[] }) {
     </div>
   );
 }
+
 
 
 
