@@ -6,7 +6,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useLenis } from "lenis/react";
 import Hero3D from "@/components/Hero3D";
-import Shot from "@/components/Shot";
+import Work from "@/components/sections/Work";
+import Skills from "@/components/sections/Skills";
+import Music from "@/components/Music";
 import Contact from "@/components/sections/Contact";
 import StudioDashboard from "@/components/dashboard/StudioDashboard";
 import HorizontalShowcase from "@/components/showcase/HorizontalShowcase";
@@ -94,14 +96,8 @@ export default function Studio({ projects }: { projects: Project[] }) {
           {projects.length === 0 && (
             <p>Projects load nahi ho sake. <a href="https://github.com/nullroute007">GitHub par dekhein</a></p>
           )}
-          <div className="strips">
-            {projects.map((p) => (
-              <a key={p.url + p.name} href={p.url} target="_blank" rel="noreferrer">
-                <Shot p={p} />
-                <span><b>{p.name}</b><small>{p.summary}</small></span>
-              </a>
-            ))}
-          </div>
+          <Work projects={projects} />
+          <Music />
         </section>
 
         <section className="block">
@@ -120,7 +116,8 @@ export default function Studio({ projects }: { projects: Project[] }) {
         <HorizontalShowcase projects={projects} />
 <StudioDashboard projects={projects} />
 <Contact />
-<footer className="block">
+<Skills />
+        <footer className="block">
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           <p>{SITE.founder} Â· {SITE.name}</p>
         </footer>
@@ -128,5 +125,6 @@ export default function Studio({ projects }: { projects: Project[] }) {
     </div>
   );
 }
+
 
 
