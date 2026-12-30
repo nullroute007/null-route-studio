@@ -158,3 +158,49 @@ footer a { font: clamp(1.6rem, 6vw, 5rem)/1.1 var(--font-serif), serif; overflow
 .magnet:hover { background: #0a0a0a; color: #f4f3ef; }
 .case { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
 .case img { width: 100%; max-width: 900px; }
+.dots { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.hero h1, .hero p { z-index: 1; }
+.cross-v, .cross-h { position: absolute; top: 0; left: 0; background: var(--line); }
+.cross-v { width: 1px; height: 100%; }
+.cross-h { width: 100%; height: 1px; }
+.dots small { position: absolute; right: 16px; bottom: 16px; font: 11px var(--font-mono), monospace; color: var(--concrete); }
+.hud span:nth-of-type(1)::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px;
+  border-radius: 50%; background: var(--accent); animation: radar 1s infinite; }
+@keyframes radar { from { outline: 1px solid var(--accent); outline-offset: 0; } to { outline: 1px solid transparent; outline-offset: 8px; } }
+.dash h2, .contact h2 { font-family: var(--font-sans), sans-serif; font-weight: 300; }
+@media (prefers-reduced-motion: reduce) { .hud span::before { animation: none !important; } }
+.strips:has(a:hover) a:not(:hover), .dash ul:has(a:hover) a:not(:hover) { opacity: 0.35; }
+.strips a, .dash li a { transition: opacity 0.3s, flex-grow 0.6s, padding 0.3s; }
+.dash li a:hover { padding-left: 12px; }
+.strips a::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(240px at var(--mx) var(--my), rgba(255,255,255,0.18), transparent); }
+.strips a:hover::after { opacity: 1; }
+.pills { display: flex; flex-wrap: wrap; gap: 4px; }
+.pill { font: 10px var(--font-mono), monospace; border: 1px solid var(--line); padding: 2px 6px; }
+.marquee .word.lit { color: #f4f3ef; }
+.card::before { content: ""; position: absolute; inset: 0; padding: 2px; pointer-events: none; opacity: 0;
+  background: radial-gradient(260px at var(--mx) var(--my), #0a0a0a, transparent);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
+.card:hover::before { opacity: 1; }
+.card p { overflow: hidden; }
+.icon { position: absolute; right: 80px; top: 32px; width: 40px; height: 40px; fill: none; stroke: currentColor; }
+button.plus { position: absolute; right: 24px; top: 32px; width: 40px; height: 40px; padding: 0; border-color: currentColor; transition: rotate 0.3s; }
+button.plus[aria-expanded="true"] { rotate: 45deg; }
+.eng ol { position: relative; padding-left: 24px; }
+.line { position: absolute; left: 4px; top: 0; bottom: 0; width: 1px; }
+.line i { display: block; height: 100%; background: #f4f3ef; transform-origin: top; }
+.odo { display: flex; height: 1em; overflow: hidden; font: 2rem/1 var(--font-mono), monospace; }
+.odo b span { display: block; height: 1em; }
+.slot { position: fixed; right: 24px; top: 30vh; width: min(40vw, 520px); aspect-ratio: 2 / 1; z-index: 24; pointer-events: none;
+  clip-path: inset(0 50%); transition: clip-path 0.5s; }
+.slot.open { clip-path: inset(0); }
+.slot img { width: 100%; height: 100%; object-fit: cover; border: 1px solid var(--paper); }
+body:not(:has(.dash a:hover)) .slot { clip-path: inset(0 50%); }
+@media (max-width: 900px) { .slot { display: none; } }
+@media (min-width: 901px) { body:has(.dash a:hover) .preview { display: none; } }
+.toast { position: fixed; left: 24px; bottom: 24px; z-index: 70; padding: 16px 24px; background: var(--paper); color: var(--ink);
+  border-left: 8px solid var(--accent); transform: translateY(200%); visibility: hidden; transition: 0.4s; }
+.toast.open { transform: none; visibility: visible; }
+.expander { position: fixed; z-index: 80; object-fit: cover; }
+.top { border-radius: 50%; }
+.top span { position: absolute; inset: 3px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--paper); }

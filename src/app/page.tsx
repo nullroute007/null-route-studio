@@ -1,7 +1,7 @@
-import Studio from "@/components/Studio";
-import Effects from "@/components/Effects";
+﻿import Studio from "@/components/Studio";
 import Reveals from "@/components/Reveals";
-import Forty from "@/components/Forty";
+import PartOne from "@/components/motion/PartOne";
+import PartTwo from "@/components/motion/PartTwo";
 import Signature from "@/components/Signature";
 import { getProjects } from "@/lib/github";
 
@@ -10,9 +10,9 @@ export default async function Home() {
   return (
     <>
       <Studio projects={projects} />
-      <Effects />
       <Reveals />
-      <Forty />
+      <PartOne />
+      <PartTwo projects={projects} />
       <Signature />
     </>
   );
